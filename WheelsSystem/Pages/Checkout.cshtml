@@ -1,0 +1,35 @@
+﻿@page
+@model WheelsSystem.Pages.CheckoutModel
+@{
+	ViewData["Title"] = "Devolução";
+}
+
+<h2>Resumo da Devolução</h2>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h5 class="my-0 font-weight-normal">Pedido #@Model.Aluguel.Id - @Model.Aluguel.Bicicleta.Modelo</h5>
+    </div>
+    <div class="card-body">
+        <p><strong>Cliente:</strong> @Model.Aluguel.NomeCliente</p>
+        <p><strong>Retirada:</strong> @Model.Aluguel.DataInicio.ToString("dd/MM/yyyy HH:mm")</p>
+        <p><strong>Devolução Prevista:</strong> @Model.Aluguel.DataPrevistaDevolucao.ToString("dd/MM/yyyy")</p>
+
+        <hr />
+
+        <p><strong>Devolução Real (Agora):</strong> @Model.Aluguel.DataRealDevolucao?.ToString("dd/MM/yyyy HH:mm")</p>
+
+        <p class="text-danger">
+            <strong>Multa por Atraso:</strong> R$ @Model.Aluguel.MultaAplicada.ToString("N2")
+        </p>
+
+        <h4 class="text-success mt-3">
+            <strong>Total a Pagar: R$ @Model.Aluguel.ValorTotal.ToString("N2")</strong>
+        </h4>
+    </div>
+</div>
+
+<form method="post">
+    <button type="submit" class="btn btn-success btn-lg">Confirmar e Pagar</button>
+    <a asp-page="/Historico" class="btn btn-secondary btn-lg ms-2">Cancelar</a>
+</form>

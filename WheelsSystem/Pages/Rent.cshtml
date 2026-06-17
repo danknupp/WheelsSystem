@@ -1,0 +1,81 @@
+﻿@page
+@model WheelsSystem.Pages.RentModel
+@{
+}
+
+<h2 class="my-3">@Model.Bicicleta.Modelo</h2>
+
+<div class="row">
+
+	<div class="col-4">
+		<img class="img-fluid rounded" src="@Model.Bicicleta.ImagemUri">
+	</div>
+
+	<div class="col-6">
+		<h4 class="my-3">Sobre:</h4>
+		<p>@Model.Bicicleta.Descricao</p>
+		<h4 class="my-3">Mais Info:</h4>
+		<ul>
+			<li>Diária: R$ <span id="precoDiaria">@Model.Bicicleta.PrecoDiaria</span></li>
+			<li>Status: @Model.Bicicleta.Status</li>
+		</ul>
+
+		<hr />
+
+		<form method="post">
+
+			<input type="hidden" asp-for="Bicicleta.Id" />
+
+			<p>Insira seu nome:</p>
+			<input type="text" id="nomeCliente" asp-for="NomeCliente" />
+			<hr />
+
+			<div class="form-group mb-3">
+				<label>Escolha a quantidade de dias:</label><br />
+				
+				<input type="radio" id="dias1" asp-for="DiasSelecionados" value="1" class="radio-dias" required />
+				<label for="dias1">1 Dia</label><br />
+
+				<input type="radio" id="dias3" asp-for="DiasSelecionados" value="3" class="radio-dias" />
+				<label for="dias3">3 Dias</label><br />
+
+				<input type="radio" id="dias7" asp-for="DiasSelecionados" value="7" class="radio-dias" />
+				<label for="dias7">7 Dias</label><br />
+
+				<input type="radio" id="dias15" asp-for="DiasSelecionados" value="15" class="radio-dias" />
+				<label for="dias15">15 Dias</label><br />
+			</div>
+
+			<p style="color: darkgoldenrod;">Aviso: Se o período do aluguel for ultrapassado, haverá cobrança de multa.</p>
+
+			<div class="alert alert-info">
+				<strong>Valor Total Simulado:</strong> R$ <span id="valorTotalExibicao">0,00</span>
+			</div>
+
+			<hr />
+
+			<button type="submit" class="btn btn-success">Confirmar aluguel</button>
+
+		</form>
+
+		<a asp-page="/Index" class="btn btn-secondary">Voltar</a>
+	</div>
+
+</div>
+
+<script>
+	// Seleciona os elementos da tela
+	const radios = document.querySelectorAll('.radio-dias');
+	const precoDiaria = parseFloat(document.getElementById('precoDiaria').innerText.replace(',', '.'));
+	const valorTotalExibicao = document.getElementById('valorTotalExibicao');
+
+	// Adiciona um "ouvinte" para cada bolinha de dias
+	radios.forEach(radio => {
+		radio.addEventListener('change', function() {
+			// Pega a quantidade de dias escolhida, multiplica pela diária e atualiza a tela
+			const diasEscolhidos = parseInt(this.value);
+			const total = precoDiaria * diasEscolhidos;
+			valorTotalExibicao.innerText = total.toFixed(2).replace('.', ',');
+		});
+	});
+</script>

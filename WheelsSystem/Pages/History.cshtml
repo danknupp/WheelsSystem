@@ -1,0 +1,69 @@
+﻿@page
+@model WheelsSystem.Pages.HistoryModel
+@{
+	ViewData["Title"] = "Histórico de Aluguéis";
+}
+
+<div class="d-flex justify-content-between align-items-center my-4">
+	<h2>Histórico de Aluguéis</h2>
+	<a asp-page="/Index" class="btn btn-outline-primary">Nova Locação</a>
+</div>
+
+@if (!Model.Alugueis.Any())
+{
+	<div class="alert alert-warning" role="alert">
+		Nenhum registro de aluguel encontrado até o momento.
+	</div>
+}
+else
+{
+	<div class="table-responsive">
+		<table class="table table-striped table-hover align-middle">
+			<thead class="table-dark">
+				<tr>
+					<th>#ID</th>
+					<th>Cliente</th>
+					<th>Bicicleta</th>
+					<th>Data de Início</th>
+					<th>Devolução Prevista</th>
+					<th>Devolução Real</th>
+					<th>Multa</th>
+					<th>Valor Total</th>
+					<th>Status</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var aluguel in Model.Alugueis)
+				{
+					<tr>
+						<td><strong>@aluguel.Id</strong></td>
+						<td>@aluguel.NomeCliente</td>
+						<td>@aluguel.Bicicleta?.Modelo</td>
+						<td>@aluguel.DataInicio.ToString("dd/MM/yyyy HH:mm")</td>
+						<td>@aluguel.DataPrevistaDevolucao.ToString("dd/MM/yyyy")</td>
+						<td>
+							@(aluguel.DataRealDevolucao.HasValue
+												? aluguel.DataRealDevolucao.Value.ToString("dd/MM/yyyy HH:mm")
+												: "-")
+				</td>
+				<td class="text-danger">
+					@(aluguel.MultaAplicada > 0 ? $"R$ {aluguel.MultaAplicada:N2}" : "R$ 0,00")
+				</td>
+				<td class="fw-bold text-success">R$ @aluguel.ValorTotal.ToString("N2")</td>
+				<td>
+					@if (aluguel.DataRealDevolucao.HasValue)
+							{
+								<span class="badge bg-success">Concluído</span>
+							}
+							else
+							{
+								<span class="badge bg-warning text-dark">Em Andamento</span>
+								<a asp-page="/Checkout" asp-route-id="@aluguel.Id" class="btn btn-sm btn-outline-danger ms-2">Devolver</a>
+							}
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}

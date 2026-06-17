@@ -1,0 +1,28 @@
+﻿@page
+@model WheelsSystem.Pages.DetailsModel
+@{
+}
+
+<h2 class="my-3">@Model.Bicicleta.Modelo</h2>
+
+<div class="row">
+
+	<div class="col-4">
+		<img class="img-fluid rounded" src="@Model.Bicicleta.ImagemUri">
+	</div>
+
+	<div class="col-6">
+
+		<h4 class="my-3">Sobre:</h4>
+		<p>@Model.Bicicleta.Descricao</p>
+		<h4 class="my-3">Mais Info:</h4>
+		<ul>
+			<li>Diária: R$ @Model.Bicicleta.PrecoDiaria</li>
+			<li>Status: @Model.Bicicleta.Status</li>
+		</ul>
+		
+		<a asp-page="/Rent" asp-route-id="@Model.Bicicleta.Id" class="btn btn-primary">Alugar</a>
+		<a asp-page="/Index" class="btn btn-secondary">Voltar</a>
+	</div>
+
+</div>
