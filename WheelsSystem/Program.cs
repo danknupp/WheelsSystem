@@ -32,7 +32,7 @@ using (var scope = app.Services.CreateScope())
                 Modelo = "Mountain Bike",
                 PrecoDiaria = 25.00m,
                 Status = "Disponível",
-                ImagemUri = "https://placehold.co/300x300",
+                ImagemUri = "/images/mountain_bike.jpg",
                 Descricao = "Ideal para trilhas e percursos urbanos."
             },
             new Bicicleta
@@ -40,7 +40,7 @@ using (var scope = app.Services.CreateScope())
                 Modelo = "Bicicleta Urbana",
                 PrecoDiaria = 18.50m,
                 Status = "Disponível",
-                ImagemUri = "https://placehold.co/300x300",
+                ImagemUri = "/images/urban_bike.jpg",
                 Descricao = "Perfeita para deslocamentos no dia a dia."
             },
             new Bicicleta
@@ -48,7 +48,7 @@ using (var scope = app.Services.CreateScope())
                 Modelo = "Speed Bike",
                 PrecoDiaria = 30.00m,
                 Status = "Disponível",
-                ImagemUri = "https://placehold.co/300x300",
+                ImagemUri = "/images/speed_bike.jpg",
                 Descricao = "Leve e rápida para longas distâncias."
             }
         );

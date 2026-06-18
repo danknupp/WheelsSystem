@@ -1,0 +1,55 @@
+@page
+@model WheelsSystem.Pages.BicicletaPages.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Bicicleta</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Bicicleta.Id" />
+            <div class="form-group">
+                <label asp-for="Bicicleta.Modelo" class="control-label"></label>
+                <input asp-for="Bicicleta.Modelo" class="form-control" />
+                <span asp-validation-for="Bicicleta.Modelo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Bicicleta.PrecoDiaria" class="control-label"></label>
+                <input asp-for="Bicicleta.PrecoDiaria" class="form-control" />
+                <span asp-validation-for="Bicicleta.PrecoDiaria" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Bicicleta.Status" class="control-label"></label>
+                <input asp-for="Bicicleta.Status" class="form-control" />
+                <span asp-validation-for="Bicicleta.Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Bicicleta.ImagemUri" class="control-label"></label>
+                <input asp-for="Bicicleta.ImagemUri" class="form-control" />
+                <span asp-validation-for="Bicicleta.ImagemUri" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Bicicleta.Descricao" class="control-label"></label>
+                <input asp-for="Bicicleta.Descricao" class="form-control" />
+                <span asp-validation-for="Bicicleta.Descricao" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

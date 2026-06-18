@@ -28,7 +28,7 @@ namespace WheelsSystem.Pages
 
             if (Aluguel == null || Aluguel.DataRealDevolucao.HasValue)
             {
-                return RedirectToPage("/Historico");
+                return RedirectToPage("/History");
             }
 
             // Minha lógica de simulação
