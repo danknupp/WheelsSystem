@@ -2,9 +2,13 @@
 
 Sistema web de aluguel de bicicletas, feito em C# com ASP.NET Core Razor Pages e SQLite.
 
-Projeto acadêmico do curso de Análise e Desenvolvimento de Sistemas. Os aluguéis e pagamentos são **simulados**: nenhuma cobrança real é feita.
+Os aluguéis e pagamentos são **simulados**: nenhuma cobrança real é feita.
 
 ![Página inicial com as bicicletas disponíveis](docs/images/home.png)
+
+## Contexto acadêmico
+
+Projeto individual desenvolvido no segundo semestre do curso de **Análise e Desenvolvimento de Sistemas** do **Instituto Infnet**, em 2026, para a disciplina **Projeto de Bloco - Desenvolvimento Back-end**.
 
 ## Funcionalidades
 
@@ -56,6 +60,10 @@ WheelsSystem/
 
 - Não há login: qualquer visitante acessa o gerenciamento de bicicletas.
 - Incluir testes automatizados para as regras de aluguel e multa.
+
+## Créditos
+
+Fotos das bicicletas: [Pexels](https://www.pexels.com).
 
 ## Autor
 
