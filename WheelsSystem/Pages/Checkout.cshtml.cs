@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+Ôªøusing Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using WheelsSystem.Models;
 using WheelsSystem.Data;
@@ -31,11 +31,11 @@ namespace WheelsSystem.Pages
                 return RedirectToPage("/History");
             }
 
-            // Minha lÛgica de simulaÁ„o
+            // Minha l√≥gica de simula√ß√£o
             Aluguel.DataRealDevolucao = DateTime.Now; // Atribui a data atual
-            _sistemaAluguel.CalcularValorTotal(Aluguel); // Calcula a multa e o total em memÛria
+            _sistemaAluguel.CalcularValorTotal(Aluguel); // Calcula a multa e o total em mem√≥ria
 
-            return Page(); // Exibe a p·gina com os dados calculados, mas SEM salvar no banco!
+            return Page(); // Exibe a p√°gina com os dados calculados, mas SEM salvar no banco!
         }
 
         public async Task<IActionResult> OnPostAsync(int id)
@@ -49,9 +49,5 @@ namespace WheelsSystem.Pages
 
             return RedirectToPage("/History");
         }
-
-        //public void OnGet()
-        //{
-        //}
     }
 }

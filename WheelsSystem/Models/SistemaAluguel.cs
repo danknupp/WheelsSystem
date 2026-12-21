@@ -23,7 +23,7 @@ namespace WheelsSystem.Models
             // Lógica para iniciar o aluguel
             var bicicleta = await _context.Bicicletas.FindAsync(bicicletaId);
 
-            if (bicicleta == null || bicicleta.Status != "Disponível")
+            if (bicicleta == null || bicicleta.Status != StatusBicicleta.Disponivel)
             {
                 Console.WriteLine("A bicicleta não está disponível para aluguel.");
                 return false;
@@ -38,7 +38,7 @@ namespace WheelsSystem.Models
                 ValorTotal = bicicleta.PrecoDiaria * dias
             };
 
-            //bicicleta.Status = "Alugada";
+            bicicleta.Status = StatusBicicleta.Alugada;
 
             _context.Alugueis.Add(novoAluguel);
             await _context.SaveChangesAsync();
@@ -68,8 +68,6 @@ namespace WheelsSystem.Models
 
             aluguel.MultaAplicada = multa;
             aluguel.ValorTotal = valorBase + multa;
-
-            //return aluguel.ValorTotal;
         }
 
         public async Task<bool> FinalizarAluguel(int aluguelId)
@@ -89,7 +87,7 @@ namespace WheelsSystem.Models
 
             CalcularValorTotal(aluguel);
 
-            aluguel.Bicicleta.Status = "Disponível";
+            aluguel.Bicicleta.Status = StatusBicicleta.Disponivel;
 
             await _context.SaveChangesAsync();
 

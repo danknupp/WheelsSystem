@@ -24,10 +24,11 @@
 
 		<form method="post">
 
-			<input type="hidden" asp-for="Bicicleta.Id" />
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-			<p>Insira seu nome:</p>
-			<input type="text" id="nomeCliente" asp-for="NomeCliente" />
+			<label for="nomeCliente">Insira seu nome:</label><br />
+			<input type="text" id="nomeCliente" asp-for="NomeCliente" required />
+			<span asp-validation-for="NomeCliente" class="text-danger"></span>
 			<hr />
 
 			<div class="form-group mb-3">

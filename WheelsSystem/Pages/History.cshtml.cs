@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using WheelsSystem.Data;
@@ -23,9 +23,5 @@ namespace WheelsSystem.Pages
                 .Include(a => a.Bicicleta)
                 .ToListAsync();
         }
-
-        //public void OnGet()
-        //{
-        //}
     }
 }

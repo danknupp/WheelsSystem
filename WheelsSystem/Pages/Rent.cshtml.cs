@@ -1,3 +1,4 @@
+Ôªøusing System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,7 @@ namespace WheelsSystem.Pages
         public int DiasSelecionados { get; set; }
 
         [BindProperty]
+        [Required(ErrorMessage = "Informe seu nome para continuar.")]
         public string NomeCliente { get; set; }
 
         public async Task<IActionResult> OnGetAsync(int id)
@@ -39,13 +41,22 @@ namespace WheelsSystem.Pages
 
         public async Task<IActionResult> OnPostAsync(int id)
         {
+            Bicicleta = await _context.Bicicletas.FindAsync(id);
+
+            if (Bicicleta == null)
+            {
+                return NotFound();
+            }
+
             var opcoesValidas = new[] { 1, 3, 7, 15 };
 
             if (!opcoesValidas.Contains(DiasSelecionados))
             {
-                ModelState.AddModelError(string.Empty, "Selecione uma opÁ„o v·lida de aluguel.");
+                ModelState.AddModelError(string.Empty, "Selecione uma op√ß√£o v√°lida de aluguel.");
+            }
 
-                Bicicleta = await _context.Bicicletas.FindAsync(id);
+            if (!ModelState.IsValid)
+            {
                 return Page();
             }
 
@@ -53,17 +64,11 @@ namespace WheelsSystem.Pages
 
             if (!sucesso)
             {
-                ModelState.AddModelError(string.Empty, "Desculpe, esta bicicleta n„o est· mais disponÌvel.");
-
-                Bicicleta = await _context.Bicicletas.FindAsync(id);
+                ModelState.AddModelError(string.Empty, "Desculpe, esta bicicleta n√£o est√° mais dispon√≠vel.");
                 return Page();
             }
 
             return RedirectToPage("/History");
         }
-
-        //public void OnGet()
-        //{
-        //}
     }
 }

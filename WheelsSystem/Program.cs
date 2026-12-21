@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+ï»¿using Microsoft.EntityFrameworkCore;
 using WheelsSystem.Data;
 using WheelsSystem.Models;
 using Microsoft.Extensions.DependencyInjection;
@@ -31,25 +31,25 @@ using (var scope = app.Services.CreateScope())
             {
                 Modelo = "Mountain Bike",
                 PrecoDiaria = 25.00m,
-                Status = "Disponível",
-                ImagemUri = "/images/mountain_bike.jpg",
+                Status = StatusBicicleta.Disponivel,
+                ImagemUri = "/images/mountain_bike.png",
                 Descricao = "Ideal para trilhas e percursos urbanos."
             },
             new Bicicleta
             {
                 Modelo = "Bicicleta Urbana",
                 PrecoDiaria = 18.50m,
-                Status = "Disponível",
-                ImagemUri = "/images/urban_bike.jpg",
+                Status = StatusBicicleta.Disponivel,
+                ImagemUri = "/images/urban_bike.png",
                 Descricao = "Perfeita para deslocamentos no dia a dia."
             },
             new Bicicleta
             {
                 Modelo = "Speed Bike",
                 PrecoDiaria = 30.00m,
-                Status = "Disponível",
-                ImagemUri = "/images/speed_bike.jpg",
-                Descricao = "Leve e rápida para longas distâncias."
+                Status = StatusBicicleta.Disponivel,
+                ImagemUri = "/images/speed_bike.png",
+                Descricao = "Leve e rÃ¡pida para longas distÃ¢ncias."
             }
         );
 

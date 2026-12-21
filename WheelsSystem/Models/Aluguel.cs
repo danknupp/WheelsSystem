@@ -4,7 +4,6 @@
     {
         public int Id { get; set; }
 
-        //public Cliente Cliente { get; set; }
         public string NomeCliente { get; set; }
 
         public int BicicletaId { get; set; }

@@ -21,7 +21,10 @@
 			<li>Status: @Model.Bicicleta.Status</li>
 		</ul>
 		
-		<a asp-page="/Rent" asp-route-id="@Model.Bicicleta.Id" class="btn btn-primary">Alugar</a>
+		@if (Model.Bicicleta.Status == WheelsSystem.Models.StatusBicicleta.Disponivel)
+		{
+			<a asp-page="/Rent" asp-route-id="@Model.Bicicleta.Id" class="btn btn-primary">Alugar</a>
+		}
 		<a asp-page="/Index" class="btn btn-secondary">Voltar</a>
 	</div>
 
